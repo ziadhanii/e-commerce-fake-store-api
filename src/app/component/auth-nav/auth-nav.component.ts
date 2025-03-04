@@ -1,0 +1,12 @@
+import { Component } from '@angular/core';
+
+@Component({
+    selector: 'app-auth-nav',
+    imports: [],
+    templateUrl: './auth-nav.component.html',
+    standalone: true,
+    styleUrl: './auth-nav.component.scss'
+})
+export class AuthNavComponent {
+
+}
