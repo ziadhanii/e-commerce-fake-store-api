@@ -1,7 +1,7 @@
-import {Component} from '@angular/core';
-import {UserNavComponent} from '../../component/user-nav/user-nav.component';
-import {UserFooterComponent} from '../../component/user-footer/user-footer.component';
-import {HomeComponent} from '../../pages/home/home.component';
+import { Component } from '@angular/core';
+import { UserNavComponent } from '../../components/user-nav/user-nav.component';
+import { UserFooterComponent } from '../../components/user-footer/user-footer.component';
+import { HomeComponent } from '../../pages/home/home.component';
 
 @Component({
   selector: 'app-user-layout',
