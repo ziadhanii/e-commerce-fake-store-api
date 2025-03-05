@@ -1,27 +1,19 @@
-import { Component } from '@angular/core';
-import { AbstractControl, FormControl, FormGroup, FormsModule, ReactiveFormsModule, ValidatorFn, Validators } from '@angular/forms';
-import { InputGroupModule } from 'primeng/inputgroup';
-import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
-import { InputTextModule } from 'primeng/inputtext';
-import { SelectModule } from 'primeng/select';
-import { InputNumberModule } from 'primeng/inputnumber';
-import { ButtonModule } from 'primeng/button';
-import { Message } from 'primeng/message';
-import { CommonModule } from '@angular/common';
+import { Component, ViewEncapsulation } from '@angular/core';
+import { AbstractControl, FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
 import { AuthService } from '../../core/service/auth.service';
 import { IRegister } from '../../core/interface/Auth/IRegister';
-import { Toast } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
 import { Router } from '@angular/router';
+import { SharedModule } from '../../shared/modules/shared/shared.module';
 
 
 
 @Component({
   selector: 'app-register',
-  imports: [FormsModule, InputGroupModule, InputGroupAddonModule, InputTextModule, SelectModule, InputNumberModule, ReactiveFormsModule, ButtonModule, Message, CommonModule, Toast, ButtonModule],
-  providers: [MessageService],
+  imports: [SharedModule],
   templateUrl: './register.component.html',
-  styleUrl: './register.component.scss'
+  styleUrl: './register.component.scss',
+  encapsulation: ViewEncapsulation.None
 })
 export class RegisterComponent {
 
@@ -79,7 +71,15 @@ export class RegisterComponent {
         next: (response) => {
           if (response._id) {
             this.show('success', 'Success', 'Registration successful');
-            this.router.navigate(['login']);
+            const { email, password } = data;
+            this.authService.login({ email, password }).subscribe({
+              next: (response) => {
+                this.router.navigate(['home']);
+              },
+              error: (err) => {
+                this.router.navigate(['login']);
+              },
+            });
           }
         },
         error: (err) => {

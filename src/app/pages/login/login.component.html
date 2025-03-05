@@ -9,7 +9,7 @@
           <p-inputgroup-addon>
             <i class="pi pi-envelope"></i>
           </p-inputgroup-addon>
-          <input pInputText type="email" formControlName="email" placeholder="Email" />
+          <input [autofocus]="true" pInputText type="email" formControlName="email" placeholder="Email" />
         </p-inputgroup>
 
         <div *ngIf="email.invalid && (email.dirty || email.touched)" class="validation-msg mt-2">

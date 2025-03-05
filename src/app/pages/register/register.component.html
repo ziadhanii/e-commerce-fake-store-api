@@ -9,7 +9,7 @@
           <p-inputgroup-addon>
             <i class="pi pi-user"></i>
           </p-inputgroup-addon>
-          <input pInputText type="text" formControlName="name" placeholder="Name" />
+          <input [autofocus]="true" pInputText type="text" formControlName="name" placeholder="Name" />
         </p-inputgroup>
 
         <div *ngIf="name.invalid && (name.dirty || name.touched)" class="validation-msg mt-2">
