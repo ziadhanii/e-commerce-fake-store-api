@@ -9,9 +9,8 @@ import { ButtonModule } from 'primeng/button';
 import { Message } from 'primeng/message';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../core/service/auth.service';
-import { IRegister } from '../../core/interface/IRegister';
-import { Toast, ToastModule } from 'primeng/toast';
-import { Ripple } from 'primeng/ripple';
+import { IRegister } from '../../core/interface/Auth/IRegister';
+import { Toast } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
 import { Router } from '@angular/router';
 
