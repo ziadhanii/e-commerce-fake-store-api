@@ -1,9 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { baseUrl } from '../apiRoot/baseUrl';
 import { IRegister } from '../interface/Auth/IRegister';
 import { ILogin } from '../interface/Auth/ILogin';
+import { baseUrl } from '../apiRoot/baseUrl';
 
 @Injectable({
   providedIn: 'root'

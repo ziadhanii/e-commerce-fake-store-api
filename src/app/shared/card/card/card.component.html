@@ -1,0 +1,46 @@
+<div class="flex align-items-center flex-wrap">
+  @for (product of products; track $index) {
+  <div [ngClass]="{
+      'col-6': isSmallCard,
+      'col-12 md:col-4 lg:col-3': !isSmallCard
+    }">
+    <div [ngClass]="{
+        'flex flex-wrap lg:flex-nowrap justify-content-center gap-2':
+          isSmallCard,
+      }">
+      <figure [routerLink]="['/details', product._id]" [ngClass]="{ 'md:w-6rem lg:w-9rem': isSmallCard,  }"
+        class="m-1 shadow-2 border-round-2xl overflow-hidden cursor-pointer transition-transform hover:scale-105">
+        <img #image [ngClass]="{ 'h-full': isSmallCard, 'h-20rem': !isSmallCard }" class="w-full rounded-md"
+          [src]="product.image" (error)="
+            image.src =
+              'https://storage.googleapis.com/fir-auth-1c3bc.appspot.com/1692257709689-logitech heaphone.jpg'
+          " alt="product" />
+      </figure>
+      <div class="content py-2 w-full">
+        <p class="truncate-text overflow-hidden font-medium text-sm my-2 text-gray-700">
+          {{ product.description }}
+        </p>
+        <div class="flex align-items-center gap-3">
+          <div class="price flex gap-2 align-items-center">
+            <span class="text-gray-500 font-bold line-through">
+              14 $
+            </span>
+            <span class="new-price font-bold text-lg text-green-500">
+              {{ product.price }} $
+            </span>
+          </div>
+          <div class="offer bg-red-500 text-white border-round-lg px-2 py-1 text-xs">
+            %{{ product.discount }} off
+          </div>
+        </div>
+
+
+      </div>
+      @if (!isSmallCard) {
+      <p-button label="Add to Cart" styleClass="my-3 uppercase w-full text-white rounded-md  transition"
+        icon="pi pi-cart-plus text-xl" iconPos="right" />
+      }
+    </div>
+  </div>
+  }
+</div>

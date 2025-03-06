@@ -5,7 +5,7 @@ import { IRegister } from '../../core/interface/Auth/IRegister';
 import { MessageService } from 'primeng/api';
 import { Router } from '@angular/router';
 import { SharedModule } from '../../shared/modules/shared/shared.module';
-import { UserDataService } from '../../core/service/userData.service';
+import { UserService } from '../../core/service/user.service';
 
 
 
@@ -25,7 +25,7 @@ export class RegisterComponent {
   rePassword!: FormControl
   registrationForm!: FormGroup;
 
-  constructor(private authService: AuthService, private messageService: MessageService, private router: Router, private userDataService: UserDataService) {
+  constructor(private authService: AuthService, private messageService: MessageService, private router: Router, private userService: UserService) {
     this.initFormControls();
     this.initFormGroup();
   }
@@ -78,7 +78,7 @@ export class RegisterComponent {
                 localStorage.setItem('token', response._id);
                 localStorage.setItem('name', response.name);
                 this.router.navigate(['home']);
-                this.userDataService.userName.next(response.name);
+                this.userService.userName.next(response.name);
               },
               error: () => {
                 this.router.navigate(['login']);

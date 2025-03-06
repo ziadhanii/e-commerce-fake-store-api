@@ -8,7 +8,8 @@ import { Menubar } from 'primeng/menubar';
 import { MenuItem } from 'primeng/api';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { OverlayBadgeModule } from 'primeng/overlaybadge';
-import { UserDataService } from '../../core/service/userData.service';
+import { UserService } from '../../core/service/user.service';
+import { CartService } from '../../core/service/cart.service';
 
 
 @Component({
@@ -25,7 +26,7 @@ export class UserNavComponent {
   userName: string = '';
   cartCount: number = 0;
 
-  constructor(private userDataService: UserDataService, private router: Router) { }
+  constructor(private userService: UserService, private cartService: CartService, private router: Router) { }
 
   ngOnInit() {
     this.getUserData();
@@ -50,7 +51,7 @@ export class UserNavComponent {
   }
 
   getUserData(): void {
-    this.userDataService.userName.subscribe({
+    this.userService.userName.subscribe({
       next: (data) => {
         this.userName = data;
       },
@@ -59,7 +60,7 @@ export class UserNavComponent {
 
   getUserCartCount(): void {
     const id = localStorage.getItem('token') ?? '';
-    this.userDataService.getUserCartCount(id).subscribe({
+    this.cartService.getUserCartCount(id).subscribe({
       next: (data) => {
         this.cartCount = data.cart.length;
       }
@@ -69,7 +70,7 @@ export class UserNavComponent {
   logOutUser(): void {
     localStorage.removeItem('token');
     localStorage.removeItem('name');
-    this.userDataService.userName.next('');
+    this.userService.userName.next('');
     this.logOut = true;
     this.router.navigate(['login']);
   }

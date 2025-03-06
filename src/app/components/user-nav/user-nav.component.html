@@ -22,17 +22,18 @@
 
         <a (click)="logOut = !logOut"
           class="user-name p-2 text-white bg-green-500 font-bold capitalize relative cursor-pointer">
-          <span>{{userName}}</span>
-
+          <span>{{ userName }}</span>
           @if (logOut) {
           <a (click)="logOutUser()"
             class="logout py-2 px-5 text-white bg-green-500 font-bold absolute left-50 flex align-items-center gap-3">
             <span>logout</span>
-            <span class="pi pi-sign-out"> </span>
+            <i class="pi pi-sign-out"></i>
           </a>
           }
         </a>
       </div>
+
+
     </ng-template>
   </p-menubar>
 </div>

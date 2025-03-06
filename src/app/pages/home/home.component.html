@@ -1,1 +1,33 @@
-<p>home works!</p>
+<section class="mt-3">
+  <div class="container-fluid">
+
+    <h2 class="text-gray-700 font-bold capitalize text-2xl mb-1">
+      Hot Sale
+    </h2>
+    <div class="grid gap-4">
+      <div class="col-12 md:col-5">
+        <div class="card shadow-lg rounded-lg overflow-hidden">
+          <p-galleria [value]="images" [circular]="true" [showItemNavigators]="true" [showThumbnails]="false"
+            [containerStyle]="{
+              'max-width': '100%',
+              'border-radius': '10px',
+              overflow: 'hidden'
+            }">
+            <ng-template pTemplate="item" let-item>
+              <img [src]="item.itemImageSrc" style="width: 100%; display: block; height: 240px; object-fit: cover;" />
+            </ng-template>
+          </p-galleria>
+        </div>
+      </div>
+      <div class="hidden md:block md:col-6">
+        <app-card [isSmallCard]="true" [products]="smallProducts" />
+      </div>
+    </div>
+    <div class="product mt-6">
+      <h2 class="text-gray-700 font-bold capitalize text-2xl mb-4">
+        Popular Products
+      </h2>
+      <app-card [isSmallCard]="false" [products]="bestProducts | popular" />
+    </div>
+  </div>
+</section>
