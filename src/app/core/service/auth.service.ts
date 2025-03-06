@@ -19,6 +19,9 @@ export class AuthService {
   login(loginData: ILogin): Observable<any> {
     return this.http.post(`${baseUrl}/api/users/auth`, loginData);
   }
-
+  authorized(): boolean {
+    // Returns true if a token exists in the local storage
+    return !!localStorage.getItem('token');
+  }
 
 }

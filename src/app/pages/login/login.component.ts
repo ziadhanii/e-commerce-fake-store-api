@@ -5,6 +5,7 @@ import { MessageService } from 'primeng/api';
 import { Router } from '@angular/router';
 import { ILogin } from '../../core/interface/Auth/ILogin';
 import { SharedModule } from '../../shared/modules/shared/shared.module';
+import { UserDataService } from '../../core/service/userData.service';
 
 @Component({
   selector: 'app-login',
@@ -19,7 +20,7 @@ export class LoginComponent {
   password!: FormControl;
   loginForm!: FormGroup;
 
-  constructor(private authService: AuthService, private messageService: MessageService, private router: Router) {
+  constructor(private authService: AuthService, private messageService: MessageService, private router: Router, private userDataService: UserDataService) {
     this.initFormControls();
     this.initFormGroup();
   }
@@ -52,6 +53,9 @@ export class LoginComponent {
       {
         next: (response) => {
           if (response._id) {
+            this.userDataService.userName.next(response.name);
+            localStorage.setItem('name', response.name);
+            localStorage.setItem('token', response._id);
             this.show('success', 'Success', 'Login Successful');
             this.router.navigate(['home']);
           }

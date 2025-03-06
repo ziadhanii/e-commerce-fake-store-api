@@ -1,53 +1,68 @@
-import {Component} from '@angular/core';
-import {CommonModule} from '@angular/common';
-import {Ripple} from 'primeng/ripple';
-import {InputTextModule} from 'primeng/inputtext';
-import {AvatarModule} from 'primeng/avatar';
-import {BadgeModule} from 'primeng/badge';
-import {Menubar} from 'primeng/menubar';
-import {MenuItem} from 'primeng/api';
+import { Component, ViewEncapsulation } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Ripple } from 'primeng/ripple';
+import { InputTextModule } from 'primeng/inputtext';
+import { AvatarModule } from 'primeng/avatar';
+import { BadgeModule } from 'primeng/badge';
+import { Menubar } from 'primeng/menubar';
+import { MenuItem } from 'primeng/api';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { OverlayBadgeModule } from 'primeng/overlaybadge';
+import { UserDataService } from '../../core/service/userData.service';
+
 
 @Component({
   selector: 'app-user-nav',
-  imports: [Menubar, BadgeModule, AvatarModule, InputTextModule, Ripple, CommonModule],
+  imports: [Menubar, BadgeModule, AvatarModule, InputTextModule, Ripple, CommonModule, RouterLink, RouterLinkActive, OverlayBadgeModule],
   templateUrl: './user-nav.component.html',
   standalone: true,
-  styleUrl: './user-nav.component.scss'
+  styleUrl: './user-nav.component.scss',
+  encapsulation: ViewEncapsulation.None,
 })
 export class UserNavComponent {
   items: MenuItem[] | undefined;
+  logOut: boolean = false;
+  userName: string = '';
+  cartCount: number = 0;
+
+  constructor(private userDataService: UserDataService) { }
 
   ngOnInit() {
+    this.getUserData();
+    this.getUserCartCount();
     this.items = [
       {
         label: 'Home',
         icon: 'pi pi-home',
+        path: 'home',
       },
       {
-        label: 'Projects',
-        icon: 'pi pi-search',
-        badge: '3',
-        items: [
-          {
-            label: 'Core',
-            icon: 'pi pi-bolt',
-            shortcut: '⌘+S',
-          },
-          {
-            label: 'Blocks',
-            icon: 'pi pi-server',
-            shortcut: '⌘+B',
-          },
-          {
-            separator: true,
-          },
-          {
-            label: 'UI Kit',
-            icon: 'pi pi-pencil',
-            shortcut: '⌘+U',
-          },
-        ],
+        label: 'Products',
+        icon: 'pi pi-sparkles',
+        path: 'products',
+      },
+      {
+        label: 'Categories',
+        icon: 'pi pi-th-large',
+        path: 'categories',
       },
     ];
+  }
+
+  getUserData(): void {
+    this.userDataService.userName.subscribe({
+      next: (data) => {
+        this.userName = data;
+      },
+    });
+  }
+
+  getUserCartCount(): void {
+    const id = localStorage.getItem('token') ?? '';
+    this.userDataService.getUserCartCount(id).subscribe({
+      next: (data) => {
+        this.cartCount = data.cart.length;
+      }
+    });
   }
 }
