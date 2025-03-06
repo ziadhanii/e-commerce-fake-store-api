@@ -6,7 +6,7 @@ import { AvatarModule } from 'primeng/avatar';
 import { BadgeModule } from 'primeng/badge';
 import { Menubar } from 'primeng/menubar';
 import { MenuItem } from 'primeng/api';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { OverlayBadgeModule } from 'primeng/overlaybadge';
 import { UserDataService } from '../../core/service/userData.service';
 
@@ -25,7 +25,7 @@ export class UserNavComponent {
   userName: string = '';
   cartCount: number = 0;
 
-  constructor(private userDataService: UserDataService) { }
+  constructor(private userDataService: UserDataService, private router: Router) { }
 
   ngOnInit() {
     this.getUserData();
@@ -64,5 +64,13 @@ export class UserNavComponent {
         this.cartCount = data.cart.length;
       }
     });
+  }
+
+  logOutUser(): void {
+    localStorage.removeItem('token');
+    localStorage.removeItem('name');
+    this.userDataService.userName.next('');
+    this.logOut = true;
+    this.router.navigate(['login']);
   }
 }

@@ -25,7 +25,8 @@
           <span>{{userName}}</span>
 
           @if (logOut) {
-          <a class="logout py-2 px-5 text-white bg-green-500 font-bold absolute left-50 flex align-items-center gap-3">
+          <a (click)="logOutUser()"
+            class="logout py-2 px-5 text-white bg-green-500 font-bold absolute left-50 flex align-items-center gap-3">
             <span>logout</span>
             <span class="pi pi-sign-out"> </span>
           </a>
