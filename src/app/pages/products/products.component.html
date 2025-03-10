@@ -1,1 +1,8 @@
-<p>products works!</p>
+<section>
+  <div class="container">
+    <h2 class="text-color-secondary uppercase">All Products</h2>
+    <input class="w-full" type="text" pInputText [(ngModel)]="searchTerm" />
+
+    <app-card [isSmallCard]="false" [products]="allProducts | searchName:searchTerm" />
+  </div>
+</section>

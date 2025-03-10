@@ -1,11 +1,39 @@
-import { Component } from '@angular/core';
+import { IProduct } from '../../core/interface/Product/IProduct';
+import { ProductService } from './../../core/service/product.service';
+import { Component, OnInit } from '@angular/core';
+import { CardComponent } from "../../shared/card/card/card.component";
+import { InputTextModule } from 'primeng/inputtext';
+import { FormsModule } from '@angular/forms';
+import { SearchNamePipe } from '../../core/pipes/search-name.pipe';
+
 
 @Component({
   selector: 'app-products',
-  imports: [],
+  imports: [CardComponent, FormsModule, InputTextModule, SearchNamePipe],
   templateUrl: './products.component.html',
   styleUrl: './products.component.scss'
 })
-export class ProductsComponent {
+export class ProductsComponent implements OnInit {
+  allProducts: IProduct[] = [];
+  searchTerm: string = '';
+
+  constructor(private productService: ProductService) { }
+
+  ngOnInit(): void {
+    this.getAllProducts();
+  }
+
+  getAllProducts(): void {
+    this.productService.getAllProducts().subscribe({
+      next: (response) => {
+        this.allProducts = response;
+      },
+      error: (error) => {
+        console.log(error);
+      }
+    });
+
+  }
+
 
 }
