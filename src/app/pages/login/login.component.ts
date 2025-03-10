@@ -6,6 +6,7 @@ import { Router } from '@angular/router';
 import { ILogin } from '../../core/interface/Auth/ILogin';
 import { SharedModule } from '../../shared/modules/shared/shared.module';
 import { UserService } from '../../core/service/user.service';
+import { NotificationsService } from '../../core/service/Notifications.service';
 
 @Component({
   selector: 'app-login',
@@ -20,7 +21,7 @@ export class LoginComponent {
   password!: FormControl;
   loginForm!: FormGroup;
 
-  constructor(private authService: AuthService, private messageService: MessageService, private router: Router, private userService: UserService) {
+  constructor(private authService: AuthService, private notificationsService: NotificationsService, private router: Router, private userService: UserService) {
     this.initFormControls();
     this.initFormGroup();
   }
@@ -56,24 +57,15 @@ export class LoginComponent {
             this.userService.userName.next(response.name);
             localStorage.setItem('name', response.name);
             localStorage.setItem('token', response._id);
-            this.show('success', 'Success', 'Login Successful');
+            this.notificationsService.showSuccess('Success', 'Login Successful');
             this.router.navigate(['home']);
           }
         },
         error: (err) => {
-          this.show('error', 'Error', err.error.error);
+          this.notificationsService.showError('Error', err.error.error);
         }
       }
     );
   }
 
-
-  show(severity: string, summary: string, detail: string) {
-    this.messageService.add({
-      severity: severity,
-      summary: summary,
-      detail: detail,
-      life: 3000
-    });
-  }
 }

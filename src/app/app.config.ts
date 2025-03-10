@@ -4,8 +4,9 @@ import { routes } from './app.routes';
 import Aura from '@primeng/themes/aura';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { providePrimeNG } from 'primeng/config';
-import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 import { loadingInterceptor } from './core/interceptors/loading.interceptor';
+import { MessageService } from 'primeng/api';
 
 export const appConfig: ApplicationConfig =
 {
@@ -22,7 +23,8 @@ export const appConfig: ApplicationConfig =
         }
       }
     }),
-    provideHttpClient(withInterceptors([loadingInterceptor])),
+    provideHttpClient(withFetch(), withInterceptors([loadingInterceptor])),
+    MessageService
 
   ]
 };

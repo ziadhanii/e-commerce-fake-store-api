@@ -1,5 +1,5 @@
 export interface IProduct {
-  _id: number
+  _id: string
   title: string
   image: string
   price: number
@@ -11,4 +11,5 @@ export interface IProduct {
   discount?: number
   popular?: boolean
   onSale?: boolean
+  isAddedToCart: boolean
 }

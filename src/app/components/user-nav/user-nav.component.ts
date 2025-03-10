@@ -56,13 +56,18 @@ export class UserNavComponent {
         this.userName = data;
       },
     });
+    this.cartService.countOfCart.subscribe({
+      next: (data) => {
+        this.cartCount = data;
+      }
+    });
   }
 
   getUserCartCount(): void {
     const id = localStorage.getItem('token') ?? '';
     this.cartService.getUserCartCount(id).subscribe({
       next: (data) => {
-        this.cartCount = data.cart.length;
+        this.cartCount = data
       }
     });
   }

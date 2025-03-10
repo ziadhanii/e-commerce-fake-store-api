@@ -5,6 +5,7 @@ import { IProduct } from '../../core/interface/Product/IProduct';
 import { PopularPipe } from '../../core/pipes/popular.pipe';
 import { UserService } from '../../core/service/user.service';
 import { ProductService } from '../../core/service/product.service';
+import { CartService } from '../../core/service/cart.service';
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
@@ -47,14 +48,24 @@ export class HomeComponent {
   }
 
   getAllProducts() {
+    const storedCart = localStorage.getItem('cartState');
+    const cartState = storedCart ? JSON.parse(storedCart) : {};
     this.productService.getAllProducts().subscribe(
       {
-        next: (response) => {
+        next: (response: IProduct[]) => {
           this.smallProducts = response.slice(0, 4);
-          this.bestProducts = response;
+          this.bestProducts = response.map((product) => {
+            return {
+              ...product,
+              isAddedToCart: cartState[product._id] ?? false
+            };
+          });
+          console.log(this.bestProducts);
         }
       }
     );
   }
+
+
 
 }

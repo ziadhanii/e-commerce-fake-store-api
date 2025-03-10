@@ -37,8 +37,16 @@
 
       </div>
       @if (!isSmallCard) {
-      <p-button label="Add to Cart" styleClass="my-3 uppercase w-full text-white rounded-md  transition"
-        icon="pi pi-cart-plus text-xl" iconPos="right" />
+      @if (!product.isAddedToCart) {
+      <p-button (click)="addToCart(product._id) ; product.isAddedToCart = !product.isAddedToCart" label="Add to Cart"
+        styleClass="my-3 uppercase w-full text-white rounded-md  transition" icon="pi pi-cart-plus text-xl"
+        iconPos="right" />
+      }@else {
+      <p-button [routerLink]="['/cart']" label="Contrast" severity="danger" label="Go to Cart"
+        styleClass="my-3 uppercase w-full text-white rounded-md  transition" icon="pi pi-cart-plus text-xl"
+        iconPos="right" />
+      }
+
       }
     </div>
   </div>

@@ -8,9 +8,7 @@ import { SelectModule } from 'primeng/select';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { ButtonModule } from 'primeng/button';
 import { Message } from 'primeng/message';
-import { Toast } from 'primeng/toast';
-import { MessageService } from 'primeng/api';
-import { AutoFocusModule } from 'primeng/autofocus';
+
 
 
 
@@ -18,12 +16,12 @@ import { AutoFocusModule } from 'primeng/autofocus';
   declarations: [],
   imports: [
     CommonModule,
-    FormsModule, InputGroupModule, InputGroupAddonModule, InputTextModule, SelectModule, InputNumberModule, ReactiveFormsModule, ButtonModule, Message, CommonModule, Toast, ButtonModule
+    FormsModule, InputGroupModule, InputGroupAddonModule, InputTextModule, SelectModule, InputNumberModule, ReactiveFormsModule, ButtonModule, Message, CommonModule, ButtonModule
   ],
-  providers: [MessageService],
+
   exports: [
     CommonModule,
-    FormsModule, InputGroupModule, InputGroupAddonModule, InputTextModule, SelectModule, InputNumberModule, ReactiveFormsModule, ButtonModule, Message, CommonModule, Toast, ButtonModule
+    FormsModule, InputGroupModule, InputGroupAddonModule, InputTextModule, SelectModule, InputNumberModule, ReactiveFormsModule, ButtonModule, Message, CommonModule, ButtonModule
   ]
 })
 export class SharedModule { }

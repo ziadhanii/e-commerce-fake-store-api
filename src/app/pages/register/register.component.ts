@@ -1,3 +1,4 @@
+import { NotificationsService } from './../../core/service/Notifications.service';
 import { Component, ViewEncapsulation } from '@angular/core';
 import { AbstractControl, FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
 import { AuthService } from '../../core/service/auth.service';
@@ -17,7 +18,7 @@ import { UserService } from '../../core/service/user.service';
   encapsulation: ViewEncapsulation.None
 })
 export class RegisterComponent {
-
+  isRegistered: boolean = false;
 
   name!: FormControl;
   email!: FormControl;
@@ -25,7 +26,12 @@ export class RegisterComponent {
   rePassword!: FormControl
   registrationForm!: FormGroup;
 
-  constructor(private authService: AuthService, private messageService: MessageService, private router: Router, private userService: UserService) {
+  constructor(
+    private authService: AuthService,
+    private notificationsService: NotificationsService,
+    private router: Router,
+    private userService: UserService
+  ) {
     this.initFormControls();
     this.initFormGroup();
   }
@@ -57,6 +63,7 @@ export class RegisterComponent {
   onSubmit() {
     if (this.registrationForm.valid) {
       this.signUp(this.registrationForm.value);
+      this.isRegistered = true;
     } else {
       this.registrationForm.markAllAsTouched()
       Object.keys(this.registrationForm.controls).
@@ -71,7 +78,7 @@ export class RegisterComponent {
       {
         next: (response) => {
           if (response._id) {
-            this.show('success', 'Success', 'Registration successful');
+            this.notificationsService.showSuccess('Success', 'Registration successful');
             const { email, password } = data;
             this.authService.login({ email, password }).subscribe({
               next: (response) => {
@@ -87,19 +94,9 @@ export class RegisterComponent {
           }
         },
         error: (err) => {
-          this.show('error', 'Error', err.error.error);
+          this.notificationsService.showError('Error', err.error.error);
         }
       }
     );
-  }
-
-
-  show(severity: string, summary: string, detail: string) {
-    this.messageService.add({
-      severity: severity,
-      summary: summary,
-      detail: detail,
-      life: 3000
-    });
   }
 }
