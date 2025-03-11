@@ -5,11 +5,12 @@ import { CardComponent } from "../../shared/card/card/card.component";
 import { InputTextModule } from 'primeng/inputtext';
 import { FormsModule } from '@angular/forms';
 import { SearchNamePipe } from '../../core/pipes/search-name.pipe';
-
+import { IconFieldModule } from 'primeng/iconfield';
+import { InputIconModule } from 'primeng/inputicon';
 
 @Component({
   selector: 'app-products',
-  imports: [CardComponent, FormsModule, InputTextModule, SearchNamePipe],
+  imports: [CardComponent, FormsModule, SearchNamePipe, InputIconModule, IconFieldModule, InputTextModule],
   templateUrl: './products.component.html',
   styleUrl: './products.component.scss'
 })

@@ -5,16 +5,18 @@ import { IProduct } from '../../../core/interface/Product/IProduct';
 import { RouterLink } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { CartService } from '../../../core/service/cart.service';
+import { EmptyComponent } from '../../empty/empty.component';
 
 @Component({
   selector: 'app-card',
-  imports: [NgClass, RouterLink, ButtonModule],
+  imports: [NgClass, RouterLink, ButtonModule, EmptyComponent],
   templateUrl: './card.component.html',
   styleUrl: './card.component.scss'
 })
 export class CardComponent {
   @Input({ required: true }) isSmallCard: boolean = false;
   @Input({ required: true }) products!: IProduct[];
+  @Input() searchTerm: string = '';
   isAddedToCart: boolean = false;
 
   constructor(

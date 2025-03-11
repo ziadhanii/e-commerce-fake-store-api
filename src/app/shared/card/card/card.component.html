@@ -50,5 +50,15 @@
       }
     </div>
   </div>
+  }@empty{
+  @if(!isSmallCard){
+  <div class="text-center flex-1">
+    <app-empty />
+    <h2 class="capitalize">
+      no product to show <span class="text-red-500">{{ searchTerm }}</span>
+    </h2>
+    <p-button [routerLink]="['/home']" label="back To home" severity="warn" styleClass="my-2 uppercase w-full" />
+  </div>
+  }
   }
 </div>
