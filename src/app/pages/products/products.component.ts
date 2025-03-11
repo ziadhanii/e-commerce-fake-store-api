@@ -27,7 +27,7 @@ export class ProductsComponent implements OnInit {
   getAllProducts(): void {
     this.productService.getAllProducts().subscribe({
       next: (response) => {
-        this.allProducts = response;
+        this.allProducts = response.products;
       },
       error: (error) => {
         console.log(error);

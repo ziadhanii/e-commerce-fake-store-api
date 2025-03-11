@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { baseUrl } from '../apiRoot/baseUrl';
+import { baseUrl, baseUrlProducts } from '../apiRoot/baseUrl';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -12,7 +12,7 @@ export class ProductService {
 
 
   getAllProducts(): Observable<any> {
-    return this.http.get(`${baseUrl}/get`);
+    return this.http.get(baseUrlProducts);
   }
 
 }

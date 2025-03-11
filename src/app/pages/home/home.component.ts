@@ -1,11 +1,9 @@
-import { Component, OnInit, model } from '@angular/core';
+import { Component } from '@angular/core';
 import { GalleriaModule } from 'primeng/galleria';
 import { CardComponent } from "../../shared/card/card/card.component";
 import { IProduct } from '../../core/interface/Product/IProduct';
 import { PopularPipe } from '../../core/pipes/popular.pipe';
-import { UserService } from '../../core/service/user.service';
 import { ProductService } from '../../core/service/product.service';
-import { CartService } from '../../core/service/cart.service';
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
@@ -52,9 +50,9 @@ export class HomeComponent {
     const cartState = storedCart ? JSON.parse(storedCart) : {};
     this.productService.getAllProducts().subscribe(
       {
-        next: (response: IProduct[]) => {
-          this.smallProducts = response.slice(0, 4);
-          this.bestProducts = response.map((product) => {
+        next: (response: any) => {
+          this.smallProducts = response.products.slice(0, 4);
+          this.bestProducts = response.products.map((product: IProduct) => {
             return {
               ...product,
               isAddedToCart: cartState[product._id] ?? false
