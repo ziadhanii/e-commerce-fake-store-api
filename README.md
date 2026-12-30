@@ -1,5 +1,7 @@
 # E-Commerce Fake Store App
 
+**Live demo:** https://ziadhanii.github.io/e-commerce-fake-store-api/
+
 An e-commerce web application powered by the Fake Store API, built with Angular 19 and PrimeNG.
 
 ## Technologies Used
