@@ -12,12 +12,14 @@
           <input [autofocus]="true" pInputText type="email" formControlName="email" placeholder="Email" />
         </p-inputgroup>
 
-        <div *ngIf="email.invalid && (email.dirty || email.touched)" class="validation-msg mt-2">
-          <p-message *ngIf="email.hasError('required')" severity="error" variant="simple" size="small">Email is
-            required</p-message>
-          <p-message *ngIf="email.hasError('email')" severity="error" variant="simple" size="small">Invalid email
-            format</p-message>
+        @if (email.invalid && (email.dirty || email.touched)) {
+        <div class="validation-msg mt-2">
+          @if (email.hasError('required')) {<p-message severity="error" variant="simple" size="small">Email is
+            required</p-message>}
+          @if (email.hasError('email')) {<p-message severity="error" variant="simple" size="small">Invalid email
+            format</p-message>}
         </div>
+      }
       </div>
 
       <!-- Password Field -->
@@ -29,16 +31,18 @@
           <input type="password" pInputText formControlName="password" placeholder="Password" />
         </p-inputgroup>
 
-        <div *ngIf="password.invalid && (password.dirty || password.touched)" class="validation-msg mt-2">
-          <p-message *ngIf="password.hasError('required')" severity="error" variant="simple" size="small">Password is
-            required</p-message>
+        @if (password.invalid && (password.dirty || password.touched)) {
+        <div class="validation-msg mt-2">
+          @if (password.hasError('required')) {<p-message severity="error" variant="simple" size="small">Password is
+            required</p-message>}
         </div>
-        <p-message *ngIf="password.hasError('minlength')" severity="error" variant="simple" size="small">Must be at
+      }
+        @if (password.hasError('minlength')) {<p-message severity="error" variant="simple" size="small">Must be at
           least
-          6 characters</p-message>
-        <p-message *ngIf="password.hasError('maxlength')" severity="error" variant="simple" size="small">Cannot exceed
+          6 characters</p-message>}
+        @if (password.hasError('maxlength')) {<p-message severity="error" variant="simple" size="small">Cannot exceed
           12
-          characters</p-message>
+          characters</p-message>}
 
       </div>
 

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Ripple } from 'primeng/ripple';
 import { InputTextModule } from 'primeng/inputtext';
@@ -10,6 +10,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
   selector: 'app-auth-nav',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Menubar, RouterLink, RouterLinkActive],
   templateUrl: './auth-nav.component.html',
   standalone: true,

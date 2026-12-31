@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { baseUrl, baseUrlProducts } from '../apiRoot/baseUrl';
 import { Observable } from 'rxjs';
 
@@ -7,8 +7,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class ProductService {
-
-  constructor(private http: HttpClient) { }
+  private readonly http = inject(HttpClient);
 
 
   getAllProducts(): Observable<any> {

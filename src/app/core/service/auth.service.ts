@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { IRegister } from '../interface/Auth/IRegister';
 import { ILogin } from '../interface/Auth/ILogin';
@@ -9,8 +9,7 @@ import { baseUrl } from '../apiRoot/baseUrl';
   providedIn: 'root'
 })
 export class AuthService {
-
-  constructor(private http: HttpClient) { }
+  private readonly http = inject(HttpClient);
 
   register(registerData: IRegister): Observable<any> {
     return this.http.post(`${baseUrl}/api/users`, registerData);

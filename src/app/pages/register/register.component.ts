@@ -1,55 +1,63 @@
 import { NotificationsService } from './../../core/service/Notifications.service';
-import { Component, ViewEncapsulation } from '@angular/core';
-import { AbstractControl, FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation, inject, signal } from '@angular/core';
+import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidatorFn, Validators } from '@angular/forms';
 import { AuthService } from '../../core/service/auth.service';
 import { IRegister } from '../../core/interface/Auth/IRegister';
 import { MessageService } from 'primeng/api';
+import { InputGroupModule } from 'primeng/inputgroup';
+import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
+import { InputTextModule } from 'primeng/inputtext';
+import { ButtonModule } from 'primeng/button';
+import { Message } from 'primeng/message';
 import { Router } from '@angular/router';
-import { SharedModule } from '../../shared/modules/shared/shared.module';
 import { UserService } from '../../core/service/user.service';
 
 
 
 @Component({
   selector: 'app-register',
-  imports: [SharedModule],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    ReactiveFormsModule,
+    InputGroupModule,
+    InputGroupAddonModule,
+    InputTextModule,
+    ButtonModule,
+    Message,
+  ],
   templateUrl: './register.component.html',
   styleUrl: './register.component.scss',
   encapsulation: ViewEncapsulation.None
 })
 export class RegisterComponent {
-  isRegistered: boolean = false;
+  readonly isRegistered = signal(false);
 
-  name!: FormControl;
-  email!: FormControl;
-  password!: FormControl;
-  rePassword!: FormControl
-  registrationForm!: FormGroup;
+  readonly name = new FormControl('', [
+    Validators.required,
+    Validators.minLength(3),
+    Validators.maxLength(20),
+  ]);
+  readonly email = new FormControl('', [Validators.required, Validators.email]);
+  readonly password = new FormControl('', [
+    Validators.required,
+    Validators.minLength(6),
+    Validators.maxLength(12),
+  ]);
+  readonly rePassword = new FormControl('', [
+    Validators.required,
+    this.passwordMatchValidator(this.password),
+  ]);
+  readonly registrationForm = new FormGroup({
+    name: this.name,
+    email: this.email,
+    password: this.password,
+    rePassword: this.rePassword,
+  });
 
-  constructor(
-    private authService: AuthService,
-    private notificationsService: NotificationsService,
-    private router: Router,
-    private userService: UserService
-  ) {
-    this.initFormControls();
-    this.initFormGroup();
-  }
-
-  initFormControls(): void {
-    this.name = new FormControl('', [Validators.required, Validators.minLength(3), Validators.maxLength(20)]);
-    this.email = new FormControl('', [Validators.required, Validators.email]);
-    this.password = new FormControl('', [Validators.required, Validators.minLength(6), Validators.maxLength(12)]);
-    this.rePassword = new FormControl('', [Validators.required, this.passwordMatchValidator(this.password)]);
-  }
-  initFormGroup(): void {
-    this.registrationForm = new FormGroup({
-      name: this.name,
-      email: this.email,
-      password: this.password,
-      rePassword: this.rePassword
-    });
-  }
+  private readonly authService = inject(AuthService);
+  private readonly notificationsService = inject(NotificationsService);
+  private readonly router = inject(Router);
+  private readonly userService = inject(UserService);
 
   passwordMatchValidator(pass: AbstractControl): ValidatorFn {
     return (repass: AbstractControl): { [key: string]: boolean } | null => {
@@ -62,14 +70,11 @@ export class RegisterComponent {
 
   onSubmit() {
     if (this.registrationForm.valid) {
-      this.signUp(this.registrationForm.value);
-      this.isRegistered = true;
+      this.signUp(this.registrationForm.getRawValue() as IRegister);
+      this.isRegistered.set(true);
     } else {
-      this.registrationForm.markAllAsTouched()
-      Object.keys(this.registrationForm.controls).
-        forEach(control => {
-          this.registrationForm.controls[control].markAsDirty();
-        });
+      this.registrationForm.markAllAsTouched();
+      Object.values(this.registrationForm.controls).forEach((control) => control.markAsDirty());
     }
   }
 
@@ -85,7 +90,7 @@ export class RegisterComponent {
                 localStorage.setItem('token', response._id);
                 localStorage.setItem('name', response.name);
                 this.router.navigate(['home']);
-                this.userService.userName.next(response.name);
+                this.userService.userName.set(response.name);
               },
               error: () => {
                 this.router.navigate(['login']);

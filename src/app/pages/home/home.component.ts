@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { GalleriaModule } from 'primeng/galleria';
 import { CardComponent } from "../../shared/card/card/card.component";
 import { IProduct } from '../../core/interface/Product/IProduct';
@@ -6,6 +6,7 @@ import { PopularPipe } from '../../core/pipes/popular.pipe';
 import { ProductService } from '../../core/service/product.service';
 @Component({
   selector: 'app-home',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home.component.html',
   standalone: true,
   styleUrl: './home.component.scss',
@@ -16,8 +17,7 @@ export class HomeComponent {
   images: any[] | undefined;
   smallProducts!: IProduct[];
   bestProducts!: IProduct[];
-
-  constructor(private productService: ProductService) { }
+  private readonly productService = inject(ProductService);
 
   ngOnInit() {
     this.images = [

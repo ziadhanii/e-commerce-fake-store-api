@@ -12,14 +12,16 @@
           <input [autofocus]="true" pInputText type="text" formControlName="name" placeholder="Name" />
         </p-inputgroup>
 
-        <div *ngIf="name.invalid && (name.dirty || name.touched)" class="validation-msg mt-2">
-          <p-message *ngIf="name.hasError('required')" severity="error" variant="simple" size="small">Name is
-            required</p-message>
-          <p-message *ngIf="name.hasError('minlength')" severity="error" variant="simple" size="small">Must be at least
-            3 characters</p-message>
-          <p-message *ngIf="name.hasError('maxlength')" severity="error" variant="simple" size="small">Cannot exceed 20
-            characters</p-message>
+        @if (name.invalid && (name.dirty || name.touched)) {
+        <div class="validation-msg mt-2">
+          @if (name.hasError('required')) {<p-message severity="error" variant="simple" size="small">Name is
+            required</p-message>}
+          @if (name.hasError('minlength')) {<p-message severity="error" variant="simple" size="small">Must be at least
+            3 characters</p-message>}
+          @if (name.hasError('maxlength')) {<p-message severity="error" variant="simple" size="small">Cannot exceed 20
+            characters</p-message>}
         </div>
+      }
       </div>
 
       <!-- Email Field -->
@@ -31,12 +33,14 @@
           <input pInputText type="email" formControlName="email" placeholder="Email" />
         </p-inputgroup>
 
-        <div *ngIf="email.invalid && (email.dirty || email.touched)" class="validation-msg mt-2">
-          <p-message *ngIf="email.hasError('required')" severity="error" variant="simple" size="small">Email is
-            required</p-message>
-          <p-message *ngIf="email.hasError('email')" severity="error" variant="simple" size="small">Invalid email
-            format</p-message>
+        @if (email.invalid && (email.dirty || email.touched)) {
+        <div class="validation-msg mt-2">
+          @if (email.hasError('required')) {<p-message severity="error" variant="simple" size="small">Email is
+            required</p-message>}
+          @if (email.hasError('email')) {<p-message severity="error" variant="simple" size="small">Invalid email
+            format</p-message>}
         </div>
+      }
       </div>
 
       <!-- Password Field -->
@@ -48,16 +52,18 @@
           <input type="password" pInputText formControlName="password" placeholder="Password" />
         </p-inputgroup>
 
-        <div *ngIf="password.invalid && (password.dirty || password.touched)" class="validation-msg mt-2">
-          <p-message *ngIf="password.hasError('required')" severity="error" variant="simple" size="small">Password is
-            required</p-message>
+        @if (password.invalid && (password.dirty || password.touched)) {
+        <div class="validation-msg mt-2">
+          @if (password.hasError('required')) {<p-message severity="error" variant="simple" size="small">Password is
+            required</p-message>}
         </div>
-        <p-message *ngIf="password.hasError('minlength')" severity="error" variant="simple" size="small">Must be at
+      }
+        @if (password.hasError('minlength')) {<p-message severity="error" variant="simple" size="small">Must be at
           least
-          6 characters</p-message>
-        <p-message *ngIf="password.hasError('maxlength')" severity="error" variant="simple" size="small">Cannot exceed
+          6 characters</p-message>}
+        @if (password.hasError('maxlength')) {<p-message severity="error" variant="simple" size="small">Cannot exceed
           12
-          characters</p-message>
+          characters</p-message>}
 
       </div>
 
@@ -70,12 +76,14 @@
           <input type="password" pInputText formControlName="rePassword" placeholder="Repeat Password" />
         </p-inputgroup>
 
-        <div *ngIf="rePassword.invalid && (rePassword.dirty || rePassword.touched)" class="validation-msg mt-2">
-          <p-message *ngIf="rePassword.hasError('required')" severity="error" variant="simple" size="small">Please
-            repeat your password</p-message>
-          <p-message *ngIf="rePassword.hasError('passNotMatch')" severity="error" variant="simple"
-            size="small">Passwords do not match</p-message>
+        @if (rePassword.invalid && (rePassword.dirty || rePassword.touched)) {
+        <div class="validation-msg mt-2">
+          @if (rePassword.hasError('required')) {<p-message severity="error" variant="simple" size="small">Please
+            repeat your password</p-message>}
+          @if (rePassword.hasError('passNotMatch')) {<p-message severity="error" variant="simple"
+            size="small">Passwords do not match</p-message>}
         </div>
+      }
       </div>
 
       <p-button type="submit" label="Submit" class="mt-4" />

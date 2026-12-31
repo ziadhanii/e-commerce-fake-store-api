@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Ripple } from 'primeng/ripple';
 import { InputTextModule } from 'primeng/inputtext';
@@ -14,6 +14,7 @@ import { CartService } from '../../core/service/cart.service';
 
 @Component({
   selector: 'app-user-nav',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Menubar, BadgeModule, AvatarModule, InputTextModule, Ripple, CommonModule, RouterLink, RouterLinkActive, OverlayBadgeModule],
   templateUrl: './user-nav.component.html',
   standalone: true,
@@ -22,11 +23,14 @@ import { CartService } from '../../core/service/cart.service';
 })
 export class UserNavComponent {
   items: MenuItem[] | undefined;
-  logOut: boolean = false;
-  userName: string = '';
-  cartCount: number = 0;
+  readonly logOut = signal(false);
+  readonly cartCount = signal(0);
 
-  constructor(private userService: UserService, private cartService: CartService, private router: Router) { }
+  private readonly userService = inject(UserService);
+  private readonly cartService = inject(CartService);
+  private readonly router = inject(Router);
+
+  readonly userName = this.userService.userName;
 
   ngOnInit() {
     this.getUserData();
@@ -51,14 +55,9 @@ export class UserNavComponent {
   }
 
   getUserData(): void {
-    this.userService.userName.subscribe({
-      next: (data) => {
-        this.userName = data;
-      },
-    });
     this.cartService.countOfCart.subscribe({
       next: (data) => {
-        this.cartCount = data;
+        this.cartCount.set(data);
       }
     });
   }
@@ -67,7 +66,7 @@ export class UserNavComponent {
     const id = localStorage.getItem('token') ?? '';
     this.cartService.getUserCartCount(id).subscribe({
       next: (data) => {
-        this.cartCount = data
+        this.cartCount.set(data)
       }
     });
   }
@@ -75,8 +74,8 @@ export class UserNavComponent {
   logOutUser(): void {
     localStorage.removeItem('token');
     localStorage.removeItem('name');
-    this.userService.userName.next('');
-    this.logOut = true;
+    this.userService.userName.set('');
+    this.logOut.set(true);
     this.router.navigate(['login']);
   }
 }
