@@ -1,5 +1,5 @@
 import { NotificationsService } from './../../core/service/Notifications.service';
-import { Component, ViewEncapsulation } from '@angular/core';
+import { Component, ViewEncapsulation, inject, signal } from '@angular/core';
 import { AbstractControl, FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
 import { AuthService } from '../../core/service/auth.service';
 import { IRegister } from '../../core/interface/Auth/IRegister';
@@ -18,38 +18,34 @@ import { UserService } from '../../core/service/user.service';
   encapsulation: ViewEncapsulation.None
 })
 export class RegisterComponent {
-  isRegistered: boolean = false;
+  readonly isRegistered = signal(false);
 
-  name!: FormControl;
-  email!: FormControl;
-  password!: FormControl;
-  rePassword!: FormControl
-  registrationForm!: FormGroup;
+  readonly name = new FormControl('', [
+    Validators.required,
+    Validators.minLength(3),
+    Validators.maxLength(20),
+  ]);
+  readonly email = new FormControl('', [Validators.required, Validators.email]);
+  readonly password = new FormControl('', [
+    Validators.required,
+    Validators.minLength(6),
+    Validators.maxLength(12),
+  ]);
+  readonly rePassword = new FormControl('', [
+    Validators.required,
+    this.passwordMatchValidator(this.password),
+  ]);
+  readonly registrationForm = new FormGroup({
+    name: this.name,
+    email: this.email,
+    password: this.password,
+    rePassword: this.rePassword,
+  });
 
-  constructor(
-    private authService: AuthService,
-    private notificationsService: NotificationsService,
-    private router: Router,
-    private userService: UserService
-  ) {
-    this.initFormControls();
-    this.initFormGroup();
-  }
-
-  initFormControls(): void {
-    this.name = new FormControl('', [Validators.required, Validators.minLength(3), Validators.maxLength(20)]);
-    this.email = new FormControl('', [Validators.required, Validators.email]);
-    this.password = new FormControl('', [Validators.required, Validators.minLength(6), Validators.maxLength(12)]);
-    this.rePassword = new FormControl('', [Validators.required, this.passwordMatchValidator(this.password)]);
-  }
-  initFormGroup(): void {
-    this.registrationForm = new FormGroup({
-      name: this.name,
-      email: this.email,
-      password: this.password,
-      rePassword: this.rePassword
-    });
-  }
+  private readonly authService = inject(AuthService);
+  private readonly notificationsService = inject(NotificationsService);
+  private readonly router = inject(Router);
+  private readonly userService = inject(UserService);
 
   passwordMatchValidator(pass: AbstractControl): ValidatorFn {
     return (repass: AbstractControl): { [key: string]: boolean } | null => {
@@ -63,7 +59,7 @@ export class RegisterComponent {
   onSubmit() {
     if (this.registrationForm.valid) {
       this.signUp(this.registrationForm.value);
-      this.isRegistered = true;
+      this.isRegistered.set(true);
     } else {
       this.registrationForm.markAllAsTouched()
       Object.keys(this.registrationForm.controls).

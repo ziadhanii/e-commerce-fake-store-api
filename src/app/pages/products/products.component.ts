@@ -1,6 +1,6 @@
 import { IProduct } from '../../core/interface/Product/IProduct';
 import { ProductService } from './../../core/service/product.service';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CardComponent } from "../../shared/card/card/card.component";
 import { InputTextModule } from 'primeng/inputtext';
 import { FormsModule } from '@angular/forms';
@@ -17,8 +17,7 @@ import { InputIconModule } from 'primeng/inputicon';
 export class ProductsComponent implements OnInit {
   allProducts: IProduct[] = [];
   searchTerm: string = '';
-
-  constructor(private productService: ProductService) { }
+  private readonly productService = inject(ProductService);
 
   ngOnInit(): void {
     this.getAllProducts();

@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation } from '@angular/core';
+import { Component, ViewEncapsulation, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Ripple } from 'primeng/ripple';
 import { InputTextModule } from 'primeng/inputtext';
@@ -25,8 +25,9 @@ export class UserNavComponent {
   logOut: boolean = false;
   userName: string = '';
   cartCount: number = 0;
-
-  constructor(private userService: UserService, private cartService: CartService, private router: Router) { }
+  private readonly userService = inject(UserService);
+  private readonly cartService = inject(CartService);
+  private readonly router = inject(Router);
 
   ngOnInit() {
     this.getUserData();

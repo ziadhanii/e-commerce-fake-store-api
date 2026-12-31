@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation } from '@angular/core';
+import { Component, ViewEncapsulation, inject } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { AuthService } from '../../core/service/auth.service';
 import { MessageService } from 'primeng/api';
@@ -17,25 +17,21 @@ import { NotificationsService } from '../../core/service/Notifications.service';
 })
 export class LoginComponent {
 
-  email!: FormControl;
-  password!: FormControl;
-  loginForm!: FormGroup;
+  readonly email = new FormControl('', [Validators.required, Validators.email]);
+  readonly password = new FormControl('', [
+    Validators.required,
+    Validators.minLength(6),
+    Validators.maxLength(12),
+  ]);
+  readonly loginForm = new FormGroup({
+    email: this.email,
+    password: this.password,
+  });
 
-  constructor(private authService: AuthService, private notificationsService: NotificationsService, private router: Router, private userService: UserService) {
-    this.initFormControls();
-    this.initFormGroup();
-  }
-
-  initFormControls(): void {
-    this.email = new FormControl('', [Validators.required, Validators.email]);
-    this.password = new FormControl('', [Validators.required, Validators.minLength(6), Validators.maxLength(12)]);
-  }
-  initFormGroup(): void {
-    this.loginForm = new FormGroup({
-      email: this.email,
-      password: this.password
-    });
-  }
+  private readonly authService = inject(AuthService);
+  private readonly notificationsService = inject(NotificationsService);
+  private readonly router = inject(Router);
+  private readonly userService = inject(UserService);
 
   onSubmit() {
     if (this.loginForm.valid) {

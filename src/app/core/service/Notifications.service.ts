@@ -1,11 +1,11 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { MessageService } from 'primeng/api';
 
 @Injectable({
   providedIn: 'root',
 })
 export class NotificationsService {
-  constructor(private messageService: MessageService) { }
+  private readonly messageService = inject(MessageService);
 
   showSuccess(summary: string, detail: string) {
     this.messageService.add({

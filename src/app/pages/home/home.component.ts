@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { GalleriaModule } from 'primeng/galleria';
 import { CardComponent } from "../../shared/card/card/card.component";
 import { IProduct } from '../../core/interface/Product/IProduct';
@@ -16,8 +16,7 @@ export class HomeComponent {
   images: any[] | undefined;
   smallProducts!: IProduct[];
   bestProducts!: IProduct[];
-
-  constructor(private productService: ProductService) { }
+  private readonly productService = inject(ProductService);
 
   ngOnInit() {
     this.images = [
