@@ -1,16 +1,27 @@
 import { Component, ViewEncapsulation, inject } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../core/service/auth.service';
 import { MessageService } from 'primeng/api';
+import { InputGroupModule } from 'primeng/inputgroup';
+import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
+import { InputTextModule } from 'primeng/inputtext';
+import { ButtonModule } from 'primeng/button';
+import { Message } from 'primeng/message';
 import { Router } from '@angular/router';
 import { ILogin } from '../../core/interface/Auth/ILogin';
-import { SharedModule } from '../../shared/modules/shared/shared.module';
 import { UserService } from '../../core/service/user.service';
 import { NotificationsService } from '../../core/service/Notifications.service';
 
 @Component({
   selector: 'app-login',
-  imports: [SharedModule],
+  imports: [
+    ReactiveFormsModule,
+    InputGroupModule,
+    InputGroupAddonModule,
+    InputTextModule,
+    ButtonModule,
+    Message,
+  ],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
   encapsulation: ViewEncapsulation.None

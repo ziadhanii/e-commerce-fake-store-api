@@ -1,18 +1,29 @@
 import { NotificationsService } from './../../core/service/Notifications.service';
 import { Component, ViewEncapsulation, inject, signal } from '@angular/core';
-import { AbstractControl, FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
+import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidatorFn, Validators } from '@angular/forms';
 import { AuthService } from '../../core/service/auth.service';
 import { IRegister } from '../../core/interface/Auth/IRegister';
 import { MessageService } from 'primeng/api';
+import { InputGroupModule } from 'primeng/inputgroup';
+import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
+import { InputTextModule } from 'primeng/inputtext';
+import { ButtonModule } from 'primeng/button';
+import { Message } from 'primeng/message';
 import { Router } from '@angular/router';
-import { SharedModule } from '../../shared/modules/shared/shared.module';
 import { UserService } from '../../core/service/user.service';
 
 
 
 @Component({
   selector: 'app-register',
-  imports: [SharedModule],
+  imports: [
+    ReactiveFormsModule,
+    InputGroupModule,
+    InputGroupAddonModule,
+    InputTextModule,
+    ButtonModule,
+    Message,
+  ],
   templateUrl: './register.component.html',
   styleUrl: './register.component.scss',
   encapsulation: ViewEncapsulation.None
