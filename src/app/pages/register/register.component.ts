@@ -74,9 +74,7 @@ export class RegisterComponent {
       this.isRegistered.set(true);
     } else {
       this.registrationForm.markAllAsTouched()
-      Object.keys(this.registrationForm.controls).
-        forEach(control => {
-          this.registrationForm.controls[control].markAsDirty();
+      Object.values(this.registrationForm.controls).forEach((control) => control.markAsDirty());
         });
     }
   }
