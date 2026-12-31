@@ -4,6 +4,14 @@
 
 An e-commerce web application powered by the Fake Store API, built with Angular 19 and PrimeNG.
 
+## Screenshots
+
+The public screens, annotated. The images live in `docs/screenshots`.
+
+| | |
+|:--:|:--:|
+| <img src="docs/screenshots/login-page.png" alt="Sign in with email and password." width="420"> | <img src="docs/screenshots/register-page.png" alt="Name, email and password above Submit." width="420"> |
+
 ## Technologies Used
 
 - **Angular 19** (`@angular/core`, `@angular/router`, `@angular/forms`, `@angular/animations`)
