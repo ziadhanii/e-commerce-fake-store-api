@@ -1,5 +1,5 @@
 import { NotificationsService } from './../../core/service/Notifications.service';
-import { Component, ViewEncapsulation, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation, inject, signal } from '@angular/core';
 import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidatorFn, Validators } from '@angular/forms';
 import { AuthService } from '../../core/service/auth.service';
 import { IRegister } from '../../core/interface/Auth/IRegister';
@@ -16,6 +16,7 @@ import { UserService } from '../../core/service/user.service';
 
 @Component({
   selector: 'app-register',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     ReactiveFormsModule,
     InputGroupModule,
@@ -92,7 +93,7 @@ export class RegisterComponent {
                 localStorage.setItem('token', response._id);
                 localStorage.setItem('name', response.name);
                 this.router.navigate(['home']);
-                this.userService.userName.next(response.name);
+                this.userService.userName.set(response.name);
               },
               error: () => {
                 this.router.navigate(['login']);

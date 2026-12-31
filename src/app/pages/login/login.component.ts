@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../core/service/auth.service';
 import { MessageService } from 'primeng/api';
@@ -14,6 +14,7 @@ import { NotificationsService } from '../../core/service/Notifications.service';
 
 @Component({
   selector: 'app-login',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     ReactiveFormsModule,
     InputGroupModule,
@@ -61,7 +62,7 @@ export class LoginComponent {
       {
         next: (response) => {
           if (response._id) {
-            this.userService.userName.next(response.name);
+            this.userService.userName.set(response.name);
             localStorage.setItem('name', response.name);
             localStorage.setItem('token', response._id);
             this.notificationsService.showSuccess('Success', 'Login Successful');

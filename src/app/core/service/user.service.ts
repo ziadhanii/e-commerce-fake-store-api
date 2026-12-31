@@ -1,10 +1,8 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { Injectable, signal } from '@angular/core';
 
 @Injectable({
   providedIn: 'root'
 })
 export class UserService {
-
-  userName: BehaviorSubject<string> = new BehaviorSubject<string>(localStorage.getItem('name') || '');
+  readonly userName = signal(localStorage.getItem('name') || '');
 }

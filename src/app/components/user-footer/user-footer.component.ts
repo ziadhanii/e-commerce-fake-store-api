@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
   selector: 'app-user-footer',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [],
   templateUrl: './user-footer.component.html',
   standalone: true,

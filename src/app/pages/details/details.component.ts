@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
   selector: 'app-details',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [],
   templateUrl: './details.component.html',
   styleUrl: './details.component.scss'

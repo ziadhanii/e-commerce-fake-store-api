@@ -18,13 +18,13 @@
 
       <div class="card flex justify-content-center align-items-center gap-3">
 
-        <p-overlaybadge [value]="cartCount">
+        <p-overlaybadge [value]="cartCount()">
           <i class="pi pi-cart-minus text-3xl"></i>
         </p-overlaybadge>
-        <a (click)="logOut = !logOut"
+        <a (click)="logOut.set(!logOut())"
           class="user-name p-2 text-white bg-green-500 font-bold capitalize relative cursor-pointer">
-          <span>{{ userName }}</span>
-          @if (logOut) {
+          <span>{{ userName() }}</span>
+          @if (logOut()) {
           <a (click)="logOutUser()"
             class="logout py-2 px-5 text-white bg-green-500 font-bold absolute left-50 flex align-items-center gap-3">
             <span>logout</span>
