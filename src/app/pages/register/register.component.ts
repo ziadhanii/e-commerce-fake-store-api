@@ -73,9 +73,8 @@ export class RegisterComponent {
       this.signUp(this.registrationForm.getRawValue() as IRegister);
       this.isRegistered.set(true);
     } else {
-      this.registrationForm.markAllAsTouched()
+      this.registrationForm.markAllAsTouched();
       Object.values(this.registrationForm.controls).forEach((control) => control.markAsDirty());
-        });
     }
   }
 
