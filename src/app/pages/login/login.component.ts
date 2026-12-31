@@ -47,13 +47,10 @@ export class LoginComponent {
 
   onSubmit() {
     if (this.loginForm.valid) {
-      this.signIn(this.loginForm.value);
+      this.signIn(this.loginForm.getRawValue() as ILogin);
     } else {
       this.loginForm.markAllAsTouched()
-      Object.keys(this.loginForm.controls).
-        forEach(control => {
-          this.loginForm.controls[control].markAsDirty();
-        });
+      Object.values(this.loginForm.controls).forEach((control) => control.markAsDirty());
     }
   }
 

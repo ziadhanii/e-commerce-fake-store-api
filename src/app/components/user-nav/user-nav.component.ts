@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Ripple } from 'primeng/ripple';
 import { InputTextModule } from 'primeng/inputtext';
@@ -24,11 +24,13 @@ import { CartService } from '../../core/service/cart.service';
 export class UserNavComponent {
   items: MenuItem[] | undefined;
   readonly logOut = signal(false);
-  readonly userName = this.userService.userName;
   readonly cartCount = signal(0);
+
   private readonly userService = inject(UserService);
   private readonly cartService = inject(CartService);
   private readonly router = inject(Router);
+
+  readonly userName = this.userService.userName;
 
   ngOnInit() {
     this.getUserData();

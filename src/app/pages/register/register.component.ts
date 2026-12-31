@@ -70,7 +70,7 @@ export class RegisterComponent {
 
   onSubmit() {
     if (this.registrationForm.valid) {
-      this.signUp(this.registrationForm.value);
+      this.signUp(this.registrationForm.getRawValue() as IRegister);
       this.isRegistered.set(true);
     } else {
       this.registrationForm.markAllAsTouched()
