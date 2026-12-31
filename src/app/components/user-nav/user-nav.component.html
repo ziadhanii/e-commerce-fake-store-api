@@ -18,7 +18,9 @@
 
       <div class="card flex justify-content-center align-items-center gap-3">
 
-        <i class="pi pi-cart-minus text-3xl badge" pBadge [value]="cartCount"></i>
+        <p-overlaybadge [value]="cartCount">
+          <i class="pi pi-cart-minus text-3xl"></i>
+        </p-overlaybadge>
         <a (click)="logOut = !logOut"
           class="user-name p-2 text-white bg-green-500 font-bold capitalize relative cursor-pointer">
           <span>{{ userName }}</span>

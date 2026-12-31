@@ -1,10 +1,10 @@
 <section>
   <div class="container-fluid">
     <h2 class="text-color-secondary uppercase">all Products</h2>
-    <p-iconField iconPosition="right">
-      <p-inputIcon styleClass="pi pi-search" />
+    <p-iconfield iconPosition="right">
+      <p-inputicon><i class="pi pi-search"></i></p-inputicon>
       <input type="text" [(ngModel)]="searchTerm" pInputText placeholder="Search" class="w-full" />
-    </p-iconField>
+    </p-iconfield>
     @defer (on idle) {
     <app-card [isSmallCard]="false" [searchTerm]="searchTerm"
       [products]="allProducts | searchName : searchTerm"></app-card>
