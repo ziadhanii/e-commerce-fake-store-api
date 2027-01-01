@@ -1,6 +1,6 @@
 # E-Commerce Fake Store App
 
-**Live demo:** https://ziadhanii.github.io/e-commerce-fake-store-api/
+This app is not linked to a live demo: it needs its own backend, and that backend (e-commerce-serverside.vercel.app) is no longer deployed, so the hosted build stops at the login screen. Run it locally against a backend to use it.
 
 An e-commerce web application powered by the Fake Store API, built with Angular 19 and PrimeNG.
 
